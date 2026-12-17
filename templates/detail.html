@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CanaryTrap: {{ trap.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card wide">
+        <h1>{{ trap.name }}</h1>
+        <p class="info">Planted: {{ note }}</p>
+        <p class="info">Decoy link: {{ link }}</p>
+
+        <h2>Alerts</h2>
+        {# No |safe here: Jinja shows the intruder's text as plain text #}
+        {% for a in alerts %}
+            <p class="alert"><b>{{ a.seen_at }}</b> from {{ a.ip }}: {{ a.user_agent }}</p>
+        {% else %}
+            <p class="subtitle">Nobody has opened it yet.</p>
+        {% endfor %}
+
+        <form method="POST" action="/traps/{{ trap.id }}/delete">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" id="delete" class="danger">Delete this trap</button>
+        </form>
+        <a class="back" href="/traps">Back</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- The attacker loads the real app invisibly on top of a fake button. -->
+<style>
+  #box    { position: relative; width: 800px; height: 500px; }
+  #bait   { position: absolute; left: 12px; top: 69px; padding: 12px; }
+  iframe  { position: absolute; width: 800px; height: 500px; opacity: 0.3; border: 0; }
+  /* opacity 0.3 so the teacher can see the trick. A real attacker uses 0. */
+</style>
+<h1>Free Wi-Fi vouchers</h1>
+<div id="box">
+  <button id="bait">CLICK ME</button>
+  <iframe src="https://localhost:5000/traps/1"></iframe>
+</div>

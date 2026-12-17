@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CanaryTrap: Error {{ code }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card">
+        <h1>Error <span>{{ code }}</span></h1>
+        {% if code == 429 %}
+            <p class="subtitle">Too many attempts. Wait a minute.</p>
+        {% else %}
+            <p class="subtitle">The request could not be completed.</p>
+        {% endif %}
+        <a class="back" href="/">Return Home</a>
+    </main>
+</body>
+</html>

