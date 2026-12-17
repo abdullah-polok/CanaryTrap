@@ -6,7 +6,8 @@ import re
 from cryptography.fernet import Fernet
 
 # Test keys. They are set BEFORE app is imported.
-os.environ.setdefault("SECRET_KEY", "test-only-key")
+if not os.environ.get("SECRET_KEY"):
+    os.environ["SECRET_KEY"] = "test-only-key"
 os.environ["DATA_KEY"] = Fernet.generate_key().decode()
 os.environ["DEMO_PASSWORD"] = "Test-Passw0rd"
 
