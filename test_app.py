@@ -1,4 +1,3 @@
-
 # Run: python -m pytest -v
 
 import os
@@ -24,11 +23,10 @@ def new_client(csrf=False, rate_limit=False, headers=True):
     init_db("test.db")
 
     app.config["WTF_CSRF_ENABLED"] = csrf
+    app.config["RATELIMIT_ENABLED"] = rate_limit
     app.config["HEADERS_ENABLED"] = headers
-    limiter.enabled = rate_limit
 
-    if rate_limit:
-        limiter.reset()
+    limiter.enabled = rate_limit
 
     return app.test_client()
 
