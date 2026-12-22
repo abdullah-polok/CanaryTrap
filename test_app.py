@@ -17,6 +17,8 @@ app.config["DB_PATH"] = "test.db"
 PASSWORD = "Test-Passw0rd"
 HTTPS = "https://localhost"
 
+def test_demo_ci_failure():
+    assert 1 == 2
 
 # Create a test client with selected security settings
 def new_client(csrf=False, rate_limit=False, headers=True):
