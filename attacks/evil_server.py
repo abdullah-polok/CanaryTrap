@@ -1,6 +1,6 @@
-# The attacker's website on https://localhost:8000/csrf.html. It just serves the
-# html files in this folder. Run: python attacks/evil_server.py
+# Attacker's website for the demos. Run: python attacks/evil_server.py
+# Open https://localhost:8000/csrf.html or /clickjack.html
 from flask import Flask
 
-evil = Flask(__name__, static_folder=".", static_url_path="")
-evil.run(port=8000, ssl_context="adhoc")
+app = Flask(__name__, static_folder=".", static_url_path="")  # show the HTML files in this folder
+app.run(port=8000, ssl_context="adhoc")                       # different site (port 8000), with HTTPS
